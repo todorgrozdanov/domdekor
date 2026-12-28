@@ -82,6 +82,15 @@ td {
 th {
   font-weight: 600;
   background: #e9eddf;
+  white-space: nowrap;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+.profile-layout {
+  grid-template-columns: minmax(0, 1fr);
+}
+.profile-layout table {
+  font-size: 14px;
 }
 td .text-link {
   white-space: nowrap;

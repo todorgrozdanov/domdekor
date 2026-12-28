@@ -1333,7 +1333,7 @@ function Profile() {
   return (
     <>
       <Head title="Мојот профил" copy={account.email} />
-      <div className="layout">
+      <div className="layout profile-layout">
         <section className="panel">
           <Form
             action={async (d) => {
