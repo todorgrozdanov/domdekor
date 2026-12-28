@@ -1,0 +1,57 @@
+{
+  "name": "domdekor-adis",
+  "version": "2.0.0",
+  "private": true,
+  "description": "DomDekor React/NestJS/PostgreSQL ADIS demo",
+  "scripts": {
+    "build": "tsc -p api/tsconfig.json && tsc -p web/tsconfig.json && vite build --config web/vite.config.ts",
+    "start": "node --env-file-if-exists=.env dist/api/main.js",
+    "dev": "node --env-file-if-exists=.env node_modules/tsx/dist/cli.mjs watch api/src/main.ts",
+    "web": "vite --config web/vite.config.ts",
+    "test": "node --test tests/integration.cjs",
+    "test:browser": "node --env-file-if-exists=.env tools/run-browser-tests.cjs",
+    "format:check": "prettier --check \"api/src/**/*.ts\" \"web/src/**/*.{ts,tsx,css}\" \"tests/*.cjs\""
+  },
+  "dependencies": {
+    "@nestjs/common": "^11.1.0",
+    "@nestjs/core": "^11.1.0",
+    "@nestjs/platform-express": "^11.1.0",
+    "cookie-parser": "^1.4.7",
+    "csv-parse": "^6.1.0",
+    "helmet": "^8.1.0",
+    "pg": "^8.16.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.2",
+    "sharp": "0.35.6"
+  },
+  "devDependencies": {
+    "@types/cookie-parser": "^1.4.9",
+    "@types/express": "^5.0.0",
+    "@types/multer": "2.3.0",
+    "@types/node": "^24.0.0",
+    "@types/pg": "^8.15.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@vitejs/plugin-react": "^5.1.0",
+    "playwright": "^1.57.0",
+    "prettier": "3.10.3",
+    "tsx": "^4.20.0",
+    "typescript": "^5.9.0",
+    "vite": "^7.2.0"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "author": "Todor Grozdanov",
+  "license": "UNLICENSED",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/todorgrozdanov/domdekor.git"
+  },
+  "bugs": {
+    "url": "https://github.com/todorgrozdanov/domdekor/issues"
+  },
+  "homepage": "https://github.com/todorgrozdanov/domdekor#readme"
+}

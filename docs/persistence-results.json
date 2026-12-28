@@ -1,0 +1,13 @@
+{
+  "date": "2026-12-28T21:02:12.877Z",
+  "passed": true,
+  "method": "Audited schema upgrade and Node restart; full row checksums preserved for orders, items, stock, carts and accounts",
+  "loopbackOnly": true,
+  "counts": {
+    "shop_order": 5,
+    "order_item": 10,
+    "inventory": 9,
+    "cart_item": 0,
+    "account": 3
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "date": "2026-12-28T22:06:33.284Z",
+  "passed": true,
+  "stack": "React / NestJS / PostgreSQL",
+  "checks": [
+    "React catalog search and server-persisted cart",
+    "Accepted complementary recommendation, guest COD, confirmation and token",
+    "Tracking persists after reload; missing token denied",
+    "Administrator hands over and advances actual shipment events to DELIVERED",
+    "COD report and received funds remain separate and reconcile with proof",
+    "Buyer requests return; admin receives good/damaged stock and records refund",
+    "Product creation and stock receipt via administrative React forms",
+    "Recommendation rules edited through admin UI",
+    "Checked import approval, applied rows and downloadable pre-import backup",
+    "All seven report types and CSV export in React UI",
+    "390px cart no overflow, skip recommendation, Bitola tariff, guest cancellation",
+    "Registration, automatic login and profile editing",
+    "Six-character code-only lookup in a different browser session",
+    "Audit: photo upload and pillow category through the actual admin form",
+    "Audit: verified six-month goals and month-end period boundaries in the dashboard",
+    "Audit: password change ends the session and returns to login",
+    "Audit: recovery request, verified one-use token and successful login with recovered password",
+    "Audit: expired session offers re-login or guest continuation without losing selected items",
+    "Audit: explicit owner verification links migrated history to the correct registered buyer"
+  ],
+  "consoleErrors": [],
+  "screenshots": [
+    "01-cart.png",
+    "02-recommendation.png",
+    "03-payment.png",
+    "04-confirmation.png",
+    "05-delivery.png",
+    "06-mobile-cart.png",
+    "07-admin-products.png",
+    "08-admin-reports.png",
+    "09-admin-import.png",
+    "10-admin-stock.png",
+    "11-return-payment.png",
+    "12-profile.png",
+    "13-six-month-goals.png"
+  ]
+}

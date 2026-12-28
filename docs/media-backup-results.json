@@ -1,0 +1,38 @@
+{
+  "date": "2026-12-28T22:06:42.381Z",
+  "passed": true,
+  "method": "pg_dump -Fc and pg_restore into a new disposable database",
+  "counts": {
+    "media": 2,
+    "password_recovery": 3,
+    "product": 11,
+    "variant": 12,
+    "inventory": 12,
+    "customer": 17,
+    "address": 24,
+    "account": 5,
+    "cart": 14,
+    "cart_item": 4,
+    "shop_order": 17,
+    "order_item": 18,
+    "reservation": 18,
+    "payment": 17,
+    "payment_event": 6,
+    "shipment": 17,
+    "shipment_event": 38,
+    "recommendation_rule": 3,
+    "import_batch": 11,
+    "import_row": 25,
+    "setting": 2,
+    "inventory_event": 33,
+    "audit": 20,
+    "incident": 2,
+    "orderTotal": "15220.00",
+    "stock": {
+      "physical": "85",
+      "reserved": "8",
+      "damaged": "5"
+    }
+  },
+  "mediaIntegrityVerified": true
+}
