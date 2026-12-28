@@ -136,6 +136,11 @@ async function bootstrap() {
       "Set DATABASE_URL for the isolated DomDekor PostgreSQL database.",
     );
   const app = await NestFactory.create(AppModule, { bodyParser: false });
+  const proxyHops = Number(process.env.TRUST_PROXY_HOPS || "0");
+  if (!Number.isInteger(proxyHops) || proxyHops < 0 || proxyHops > 2)
+    throw new Error("TRUST_PROXY_HOPS must be 0, 1 or 2.");
+  if (proxyHops)
+    app.getHttpAdapter().getInstance().set("trust proxy", proxyHops);
   app.use("/api/admin/media", express.json({ limit: "8mb" }));
   app.use(express.json({ limit: "1mb" }));
   app.use(cookieParser());
@@ -187,6 +192,7 @@ async function bootstrap() {
         const origin = req.headers.origin,
           allowed =
             process.env.PUBLIC_ORIGIN ||
+            process.env.RENDER_EXTERNAL_URL ||
             `http://localhost:${process.env.PORT || 8030}`;
         if (origin && origin !== allowed)
           return res

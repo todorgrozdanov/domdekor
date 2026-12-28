@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-28T22:06:42.725Z",
+  "date": "2026-12-28T22:16:37.244Z",
   "stack": "real NestJS HTTP + PostgreSQL",
   "database": "disposable isolated test database",
   "passed": 48,
@@ -53,5 +53,5 @@
     "Audit: application-time import failure rolls back already inserted products and buyers",
     "Audit: full PostgreSQL backup restores nonempty photo bytes, orders and stock exactly"
   ],
-  "durationMs": 13738
+  "durationMs": 5310
 }

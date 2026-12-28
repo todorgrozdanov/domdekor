@@ -86,6 +86,7 @@ validation was performed natively because Docker Engine was unavailable.
 | `HOST` | Defaults to `127.0.0.1`; set `0.0.0.0` for a container or host that requires it. |
 | `PUBLIC_ORIGIN` | Exact browser origin, without a trailing slash. |
 | `COOKIE_SECURE` | `false` for local HTTP; `true` behind public HTTPS. |
+| `TRUST_PROXY_HOPS` | `0` locally; verified proxy hop count (`1` for the Render Blueprint). |
 | `DEMO_ADMIN_EMAIL` | Optional initial administrator email. |
 | `DEMO_ADMIN_PASSWORD` | Optional initial admin password; 12+ characters, only used if the account is absent. |
 | `POSTGRES_PASSWORD` | Database password used by Compose. |
