@@ -7,8 +7,15 @@ The deployable artifact is the **DomDekor React/NestJS/PostgreSQL app in this fo
 The public source repository is [todorgrozdanov/domdekor](https://github.com/todorgrozdanov/domdekor).
 Only the standalone DomDekor application is versioned. Runtime databases, local
 credentials, the retired prototype and the original Homework 1–2 PDF are excluded.
-A GitHub source URL is separate from a deployed application URL. No public web
-hosting has been configured yet.
+**Live application:** https://domdekor.onrender.com  
+**Source:** https://github.com/todorgrozdanov/domdekor
+
+The app is deployed on a free Docker web service in Frankfurt, with private
+PostgreSQL 17.12. Both are managed by the `DomDekor` Blueprint. The database
+expires on **27 January 2027**, as shown in the Render dashboard. No paid
+upgrade was selected. The web service sleeps when idle and may need about a
+minute to wake. The public database was seeded separately; no local customer
+records, passwords or database exports were copied.
 
 ## Render Blueprint
 
@@ -58,17 +65,15 @@ This remains a fictional teaching application. A real commerce launch requires e
 - Import preview/errors/approval, stable-key deduplication, protected backup download, seven reports and CSV.
 - Restart the Node app; verify previously saved orders and stock remain.
 
-Use fictional data only. Once you independently publish, insert the **real live URL** and **real GitHub URL** on page 6 of `docs/homework3.html`, add required student identity and regenerate:
+Use fictional data only. The verified live application and GitHub URLs are on page 6 of `docs/homework3.html`. After future hosting changes, update those links, add required student identity and regenerate:
 
 ```text
 node tools/print-homework.cjs
 python tools/combine_pdf.py "ABSOLUTE_PATH_TO_ORIGINAL_HOMEWORK_1_2.pdf"
 ```
 
-The GitHub link is already in the PDF. Add the actual verified deployment URL
-after the service is live. The localhost link is a local preview and does not
-satisfy the instructor's remote-access requirement. Publishing the source does
-not submit the homework to the course.
+Both real URLs are included in the six-page and combined PDFs. Publishing the
+application and source does not submit the homework to the course.
 
 ## Account recovery and photos
 
@@ -79,3 +84,29 @@ Users can change their password with the old password. Forgotten passwords use a
 The optional Python migration cleaner runs on the owner's workstation before JSON/CSV staging; the Node container has no Python runtime requirement. Native tests additionally need Python 3.10+ to verify the cleaner.
 
 Tracking update: migration 004 adds a unique hashed-code index. New codes contain six letters/digits; existing codes remain valid without changing old orders. POST /api/tracking resolves a code without an order number. The local in-memory failed-attempt limiter must use shared storage when running multiple API instances.
+
+## Verified public deployment
+
+The live HTTPS smoke check covers the storefront/API/PostgreSQL connection,
+Secure HttpOnly guest cookies, acceptance and skipping of recommendations,
+guest COD checkout, duplicate-request identity, six-character code-only lookup,
+missing-token denial, cross-origin write denial and cancellation with released
+stock. Its fictional orders were canceled; their history remains for the audit.
+See `docs/live-results.json`. The complete 48 integration and 19 Chrome scenarios
+also passed locally and in GitHub Actions before deployment.
+
+To repeat the live smoke check deliberately (it creates and cancels fictional
+orders), set `LIVE_URL=https://domdekor.onrender.com` and run
+`node tools/verify-live.cjs`. Do not point the full disposable-database test
+suite at a hosted customer database.
+
+For administration, use the initial email `admin@example.test` and the generated
+`DEMO_ADMIN_PASSWORD` stored in this service's Render **Environment** settings.
+The password is not published in the repository or PDF. Supply administrator
+credentials privately if the evaluator needs administrative access. Retain a
+private record and remove the seed password from the running environment after
+provisioning; existing account credentials persist in PostgreSQL.
+
+This public-URL source was connected without granting Render additional GitHub
+permissions. If automatic deploy is unavailable, use **Manual Deploy → Deploy
+latest commit** in Render after source updates.

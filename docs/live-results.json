@@ -1,0 +1,13 @@
+{
+  "date": "2026-12-28T22:22:33.444Z",
+  "url": "https://domdekor.onrender.com",
+  "passed": true,
+  "checks": [
+    "Public HTTPS storefront, NestJS health and PostgreSQL catalog",
+    "Accept recommendation, guest COD checkout, idempotency and code-only tracking",
+    "Skip recommendation, guest COD checkout, idempotency and code-only tracking",
+    "Secure HttpOnly guest cookie, foreign-order denial and cross-origin write denial",
+    "Smoke orders canceled; stock reservations released without deleting history"
+  ],
+  "data": "fictional fixtures only; no local database copied"
+}

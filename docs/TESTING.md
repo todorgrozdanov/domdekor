@@ -60,3 +60,13 @@ The final running preview is loopback-only. A before/after checksum comparison v
 
 
 Tracking update: checkout fixtures now use six-character codes; checks include lowercase code-only lookup and invalid-code rejection. Repeated failed tracking attempts are verified to return 429 with Retry-After. Browser lookup uses only the code in a separate browser session. Existing order identifiers and long-code hashes are retained.
+
+## Public Render verification
+
+The deployed app at https://domdekor.onrender.com passed five grouped HTTPS
+checks, including accept/skip recommendation paths, guest COD checkout,
+idempotent resubmission, code-only tracking, authorization/origin checks and
+cancellation that releases stock. The smoke script uses fictional records in
+the separate hosted database and cancels its orders afterward. The sanitized
+results are in `live-results.json`; no order access code or password is stored
+in that report. The public storefront was also opened successfully in Chrome.

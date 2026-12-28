@@ -8,8 +8,10 @@ ADIS Homework 3. The implementation follows the findings, data model and all
 Skopje, MKD, delivery within North Macedonia and cash on delivery.
 
 **Repository:** https://github.com/todorgrozdanov/domdekor  
-**Live demo:** not deployed yet. `http://localhost:8030` is a local development
-address, not a public demo link.
+**Live demo:** https://domdekor.onrender.com  
+Hosted on Render with private PostgreSQL. The free web service can take about a
+minute to wake after inactivity; its free database expires on **27 January 2027**.
+The owner must arrange continued hosting or export the data before that date.
 
 ![DomDekor cart and complementary recommendation](screenshots/01-cart.png)
 
@@ -141,6 +143,7 @@ scenarios**, including mobile layout, concurrent checkout, transaction rollback,
 code-only tracking, failed-attempt limits and backup/restore of photo bytes.
 GitHub Actions runs build, formatting, integration and browser checks on pushes
 and pull requests. Historical local evidence is in [docs/TESTING.md](docs/TESTING.md).
+The live HTTPS checks are recorded in [docs/live-results.json](docs/live-results.json).
 
 ## Project structure
 
@@ -187,8 +190,8 @@ python tools/combine_pdf.py /path/to/original-homework-1-2.pdf
 This is a functional **educational demo** with fictional inputs. It does not
 send real payments, courier requests, email or messages. Card payments,
 international delivery, automatic courier APIs, AI recommendations and full
-accounting are outside the original homework scope. Public hosting is a
-separate step; see [DEPLOYMENT.md](DEPLOYMENT.md).
+accounting are outside the original homework scope. The public demo uses a separate, freshly seeded database with fictional data;
+see [DEPLOYMENT.md](DEPLOYMENT.md).
 
 Visual assets were adapted from the author's LayerLocal project; that
 application and its private data are not included. See
