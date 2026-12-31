@@ -13,7 +13,7 @@
     "format:check": "prettier --check \"api/src/**/*.ts\" \"web/src/**/*.{ts,tsx,css}\" \"tests/*.cjs\""
   },
   "dependencies": {
-    "@nestjs/common": "^11.1.0",
+    "@nestjs/common": "^12.7.6",
     "@nestjs/core": "^11.1.0",
     "@nestjs/platform-express": "^11.1.0",
     "cookie-parser": "^1.4.7",
