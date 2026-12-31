@@ -17,7 +17,7 @@
     "@nestjs/core": "^11.1.0",
     "@nestjs/platform-express": "^11.1.0",
     "cookie-parser": "^1.4.7",
-    "csv-parse": "^6.1.0",
+    "csv-parse": "^7.0.3",
     "helmet": "^8.1.0",
     "pg": "^8.16.0",
     "react": "^19.2.0",
